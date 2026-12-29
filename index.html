@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Final Exam - Primary 1 | Ms. Sherhan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+  * { box-sizing: border-box; font-family: 'Nunito', sans-serif; }
+  body {
+    background: #F4F6FA;
+    color: #1E293B;
+    margin: 0;
+    padding: 18px 12px 60px;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #FF7043 0%, #EC407A 52%, #7E57C2 100%);
+    color: white;
+    border-radius: 26px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(126, 87, 194, 0.25);
+    margin-bottom: 20px;
+  }
+  .header-card h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.85rem;
+    margin: 0 0 8px;
+    letter-spacing: 0.4px;
+    line-height: 1.25;
+  }
+  .header-subtitle {
+    font-size: 1.02rem;
+    font-weight: 700;
+    opacity: 0.95;
+    margin-bottom: 18px;
+  }
+  .badges-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.98rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 240px;
+    justify-content: center;
+  }
+  .student-card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    border-left: 7px solid #26C6DA;
+    margin-bottom: 20px;
+  }
+  .input-group {
+    margin-bottom: 16px;
+  }
+  .input-group label {
+    display: block;
+    font-weight: 800;
+    color: #1E293B;
+    margin-bottom: 7px;
+    font-size: 1.02rem;
+  }
+  .req-star { color: #EF4444; }
+  .input-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0F172A;
+    outline: none;
+    transition: 0.2s;
+  }
+  .input-group input:focus {
+    border-color: #7E57C2;
+    box-shadow: 0 0 0 4px rgba(126, 87, 194, 0.12);
+  }
+  .input-group input:disabled {
+    background: #F1F5F9;
+    color: #475569;
+  }
+  .start-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #42A5F5 0%, #5C6BC0 50%, #7E57C2 100%);
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(92, 107, 192, 0.32);
+    transition: transform 0.15s;
+  }
+  .start-btn:hover { transform: translateY(-2px); }
+  .warn-msg {
+    display: none;
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1.5px solid #FECACA;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .progress-bar-wrap {
+    display: none;
+    background: #FFFFFF;
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    color: #475569;
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+  }
+  .exam-content {
+    display: none;
+  }
+  .section-banner {
+    background: linear-gradient(135deg, #42A5F5, #1E88E5);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    margin: 22px 0 16px;
+    box-shadow: 0 6px 16px rgba(30, 136, 229, 0.22);
+  }
+  .section-banner.sec-b {
+    background: linear-gradient(135deg, #AB47BC, #7E57C2);
+    box-shadow: 0 6px 16px rgba(126, 87, 194, 0.22);
+  }
+  .q-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    border: 2px solid transparent;
+  }
+  .q-card.correct-card { border-color: #22C55E; background: #F0FDF4; }
+  .q-card.wrong-card { border-color: #EF4444; background: #FEF2F2; }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .q-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #1E293B;
+    line-height: 1.45;
+  }
+  .q-num {
+    display: inline-block;
+    background: #EDE9FE;
+    color: #6D28D9;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-right: 6px;
+    font-weight: 800;
+  }
+  .q-mark {
+    background: #F1F5F9;
+    color: #475569;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .visual-box {
+    background: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  .tens-group {
+    display: flex;
+    gap: 7px;
+    align-items: flex-end;
+  }
+  .ten-rod {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #DBEAFE;
+    padding: 4px;
+    border-radius: 6px;
+    border: 1.5px solid #3B82F6;
+  }
+  .ten-unit {
+    width: 14px;
+    height: 10px;
+    background: #2563EB;
+    border-radius: 2px;
+  }
+  .ones-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background: #FEF3C7;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1.5px solid #F59E0B;
+  }
+  .one-cube {
+    width: 15px;
+    height: 15px;
+    background: #D97706;
+    border-radius: 3px;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .opt-btn {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+  }
+  .opt-btn:hover {
+    border-color: #7E57C2;
+    background: #F5F3FF;
+  }
+  .opt-btn.selected {
+    background: #7E57C2;
+    color: white;
+    border-color: #6D28D9;
+  }
+  .opt-btn.correct-opt {
+    background: #16A34A !important;
+    color: white !important;
+    border-color: #15803D !important;
+  }
+  .opt-btn.wrong-opt {
+    background: #DC2626 !important;
+    color: white !important;
+    border-color: #B91C1C !important;
+  }
+  .text-answer {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0F172A;
+    outline: none;
+  }
+  .text-answer:focus {
+    border-color: #7E57C2;
+  }
+  .clocks-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin: 10px 0;
+  }
+  .clock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: #F8FAFC;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1.5px solid #E2E8F0;
+  }
+  .clock-item input {
+    width: 140px;
+    text-align: center;
+  }
+  .correction-note {
+    display: none;
+    margin-top: 12px;
+    background: #DCFCE7;
+    color: #15803D;
+    border: 1.5px solid #86EFAC;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.96rem;
+  }
+  .submit-area {
+    margin-top: 26px;
+    text-align: center;
+  }
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    font-size: 1.18rem;
+    font-weight: 800;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.3);
+  }
+  .result-banner {
+    display: none;
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 26px 20px;
+    margin-top: 24px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+    text-align: center;
+    border: 3px solid #7E57C2;
+  }
+  .result-banner h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #6D28D9;
+    margin: 0 0 10px;
+    font-size: 1.65rem;
+  }
+  .score-circle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF7043, #EC407A);
+    color: white;
+    padding: 18px 32px;
+    border-radius: 22px;
+    margin: 12px 0;
+  }
+  .score-big {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+  }
+  .mistakes-box {
+    display: none;
+    text-align: left;
+    background: #FFF1F2;
+    border: 2px solid #FECDD3;
+    border-radius: 18px;
+    padding: 16px;
+    margin-top: 18px;
+  }
+  .mistakes-box h3 {
+    margin: 0 0 12px;
+    color: #BE123C;
+    font-size: 1.1rem;
+  }
+  .mistake-item {
+    background: white;
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+    border-left: 4px solid #F43F5E;
+  }
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .action-btn {
+    padding: 12px 20px;
+    border-radius: 14px;
+    border: none;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .btn-review { background: #EDE9FE; color: #6D28D9; }
+  .btn-retry { background: #F1F5F9; color: #334155; }
+  .footer {
+    text-align: center;
+    margin-top: 28px;
+    color: #64748B;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <h1>🌟 MATHEMATICS – FINAL EXAM 🌟</h1>
+    <div class="header-subtitle">Primary 1 | Egyptian Curriculum | Term 2 Practice</div>
+    <div class="badges-stack">
+      <div class="badge">👩‍🏫 Teacher: Ms. Sherhan</div>
+      <div class="badge">📝 Questions: 32 Questions</div>
+      <div class="badge">🏆 Total Marks: 56 Marks</div>
+      <div class="badge">⏳ Time Limit: Unlimited</div>
+    </div>
+  </div>
+
+  <div class="student-card">
+    <div class="input-group">
+      <label for="studentName">👦👧 Student Name <span class="req-star">*</span></label>
+      <input type="text" id="studentName" placeholder="Write your full name...">
+    </div>
+    <div class="input-group">
+      <label for="studentClass">🏫 Class <span class="req-star">*</span></label>
+      <input type="text" id="studentClass" placeholder="e.g. 1/A">
+    </div>
+    <div id="startBtnWrap">
+      <button class="start-btn" onclick="startExam()">🚀 Start Exam & Show Questions</button>
+    </div>
+    <div class="warn-msg" id="warnMsg">⚠️ Please write your Name and Class first to show the questions!</div>
+  </div>
+
+  <div class="progress-bar-wrap" id="progressBarWrap">
+    <span id="studentTag">👤 Student</span>
+    <span id="progressText">Answered: 0 / 32</span>
+  </div>
+
+  <div class="exam-content" id="examContentWrap">
+    <div class="section-banner" id="sectionAContainer">A) Choose the correct answer. (20 Questions – 20 Marks)</div>
+    <div id="sectionAList"></div>
+
+    <div class="section-banner sec-b">B) Answer the following. (12 Questions – 36 Marks)</div>
+    <div id="sectionBList"></div>
+
+    <div class="submit-area" id="submitArea">
+      <button class="submit-btn" onclick="submitExam()">✅ Finish & See My Score!</button>
+    </div>
+
+    <div class="result-banner" id="resultBanner">
+      <h2>🎉 Good luck! Well Done! 🎉</h2>
+      <div id="studentResultInfo" style="font-weight:800; color:#475569; margin-bottom:6px;"></div>
+      <div class="score-circle">
+        <div class="score-big" id="scoreValue">0 / 56</div>
+        <div id="scorePercent" style="font-weight:800; font-size:1.05rem;">0%</div>
+      </div>
+      <div id="feedbackText" style="font-weight:800; font-size:1.08rem; margin-top:8px;"></div>
+
+      <div class="mistakes-box" id="mistakesBox">
+        <h3>📝 Review & Correction of Your Mistakes:</h3>
+        <div id="mistakesList"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="action-btn btn-review" onclick="scrollToQuestions()">🔍 Review Answers on Page</button>
+        <button class="action-btn btn-retry" onclick="retryExam()">🔁 Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Prepared by <strong>Ms. Sherhan</strong> • Primary 1 | Egyptian Curriculum | Term 2 Practice
+  </div>
+</div>
+
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwxj53LiAZ4msSsjxMlETeMayQLok24xTIQfxvIxWd0CIEhJI3h0atF4PGPU1XnjMVFZQ/exec";
+
+function buildBase10HTML(tens, ones) {
+  let html = '<div class="visual-box">';
+  if (tens > 0) {
+    html += '<div class="tens-group">';
+    for (let t = 0; t < tens; t++) {
+      html += '<div class="ten-rod">';
+      for (let u = 0; u < 10; u++) html += '<div class="ten-unit"></div>';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  if (ones > 0) {
+    html += '<div class="ones-group">';
+    for (let o = 0; o < ones; o++) html += '<div class="one-cube"></div>';
+    html += '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function buildClockSVG(hour, minute) {
+  const minAngle = minute * 6;
+  const hourAngle = ((hour % 12) + minute / 60) * 30;
+  let ticks = '';
+  for (let i = 1; i <= 12; i++) {
+    const ang = (i * 30 - 90) * Math.PI / 180;
+    const x = 60 + 42 * Math.cos(ang);
+    const y = 60 + 42 * Math.sin(ang) + 4;
+    ticks += `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">${i}</text>`;
+  }
+  return `
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#7E57C2" stroke-width="5"/>
+      ${ticks}
+      <line x1="60" y1="60" x2="60" y2="32" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" transform="rotate(${hourAngle} 60 60)"/>
+      <line x1="60" y1="60" x2="60" y2="20" stroke="#EC407A" stroke-width="3" stroke-linecap="round" transform="rotate(${minAngle} 60 60)"/>
+      <circle cx="60" cy="60" r="4.5" fill="#FF7043"/>
+    </svg>
+  `;
+}
+
+const sectionAData = [
+  { id: 1, q: "4 tens + 7 ones = ............", options: ["74", "47", "11", "40"], ans: "47" },
+  { id: 2, q: "What is the number right after 59?", options: ["58", "60", "50", "61"], ans: "60" },
+  { id: 3, q: "25 + 10 = ............", options: ["15", "35", "26", "30"], ans: "35" },
+  { id: 4, q: "Which number is greater than 68?", options: ["65", "59", "72", "68"], ans: "72" },
+  { id: 5, q: "Count and choose:", visual: buildBase10HTML(2, 6), options: ["62", "26", "8", "20"], ans: "26" },
+  { id: 6, q: "48 - 10 = ............", options: ["58", "38", "47", "30"], ans: "38" },
+  { id: 7, q: "The value of digit 6 in 63 is ............", options: ["6", "60", "3", "30"], ans: "60" },
+  { id: 8, q: "What is the number right before 80?", options: ["81", "70", "79", "78"], ans: "79" },
+  { id: 9, q: "9 + 6 = ............", options: ["14", "15", "16", "13"], ans: "15" },
+  { id: 10, q: "Count and choose:", visual: buildBase10HTML(3, 3), options: ["30", "6", "33", "13"], ans: "33" },
+  { id: 11, q: "70 + 5 = ............", options: ["57", "75", "705", "12"], ans: "75" },
+  { id: 12, q: "17 - 8 = ............", options: ["9", "8", "7", "10"], ans: "9" },
+  { id: 13, q: "Which number is the smallest?", options: ["42", "24", "39", "51"], ans: "24" },
+  { id: 14, q: "5 tens = ............", options: ["5", "15", "50", "55"], ans: "50" },
+  { id: 15, q: "Look at the clock. What time is it?", visual: `<div class="visual-box">${buildClockSVG(3, 0)}</div>`, options: ["12:00", "3:00", "6:00", "9:00"], ans: "3:00" },
+  { id: 16, q: "34 + 5 = ............", options: ["39", "84", "29", "40"], ans: "39" },
+  { id: 17, q: "Count and choose:", visual: buildBase10HTML(4, 5), options: ["54", "9", "45", "40"], ans: "45" },
+  { id: 18, q: "92 - 2 = ............", options: ["94", "72", "90", "80"], ans: "90" },
+  { id: 19, q: "Sara has 6 red apples and 8 green apples. How many apples in all?", visual: `<div class="visual-box" style="font-size:1.5rem;">🍎🍎🍎🍎🍎🍎 + 🍏🍏🍏🍏🍏🍏🍏🍏</div>`, options: ["12", "14", "15", "13"], ans: "14" },
+  { id: 20, q: "1 ten + 9 ones = ............", options: ["91", "10", "19", "29"], ans: "19" }
+];
+
+const sectionBData = [
+  { id: 21, q: "Write the missing numbers:  41 , 42 , ...... , 44 , ......", type: "pair", ans1: "43", ans2: "45", displayAns: "43 , 45" },
+  { id: 22, q: "Find the result:  54 + 23 = ............", type: "single", accepted: ["77"], displayAns: "77" },
+  { id: 23, q: "Find the result:  86 - 32 = ............", type: "single", accepted: ["54"], displayAns: "54" },
+  { id: 24, q: "Write the time shown on each clock:", type: "clocks", accepted1: ["4", "4:00", "4 o'clock", "04:00"], accepted2: ["10:30", "half past 10"], displayAns: "Clock 1: 4:00 | Clock 2: 10:30" },
+  { id: 25, q: "Arrange from smallest to greatest:  65 , 29 , 81 , 14", type: "order", accepted: ["14,29,65,81", "14 29 65 81", "14-29-65-81"], displayAns: "14 , 29 , 65 , 81" },
+  { id: 26, q: "Complete:  6 + ...... = 10", type: "single", accepted: ["4"], displayAns: "4" },
+  { id: 27, q: "Write the missing numbers:  35 , 36 , ...... , 38 , ......", type: "pair", ans1: "37", ans2: "39", displayAns: "37 , 39" },
+  { id: 28, q: "Complete:  3 + ...... = 10", type: "single", accepted: ["7"], displayAns: "7" },
+  { id: 29, q: "Compare using (> , < , =):   73  [   ]  37", type: "single", accepted: [">"], displayAns: ">" },
+  { id: 30, q: "Story Problem: Ahmed had 45 pencils. He gave 16 pencils to his friend. How many pencils are left with Ahmed?", type: "single", accepted: ["29", "29 pencils"], displayAns: "29 pencils" },
+  { id: 31, q: "Story Problem: Mona had 27 balloons. 5 balloons flew away. How many balloons are left?", type: "single", accepted: ["22", "22 balloons"], displayAns: "22 balloons" },
+  { id: 32, q: "Story Problem: Omar had 19 candies. He ate 6 candies. How many candies are left?", type: "single", accepted: ["13", "13 candies"], displayAns: "13 candies" }
+];
+
+let secAAnswers = {};
+let isSubmitted = false;
+
+function startExam() {
+  const nameInput = document.getElementById("studentName");
+  const classInput = document.getElementById("studentClass");
+  const warnMsg = document.getElementById("warnMsg");
+
+  const sName = nameInput.value.trim();
+  const sClass = classInput.value.trim();
+
+  if (!sName || !sClass) {
+    warnMsg.style.display = "block";
+    return;
+  }
+  warnMsg.style.display = "none";
+  nameInput.disabled = true;
+  classInput.disabled = true;
+
+  document.getElementById("startBtnWrap").style.display = "none";
+  document.getElementById("progressBarWrap").style.display = "flex";
+  document.getElementById("examContentWrap").style.display = "block";
+  document.getElementById("studentTag").textContent = `👤 ${sName} (${sClass})`;
+  scrollToQuestions();
+}
+
+function renderSectionA() {
+  const container = document.getElementById("sectionAList");
+  container.innerHTML = sectionAData.map(item => `
+    <div class="q-card" id="qcard-${item.id}">
+      <div class="q-header">
+        <div class="q-title"><span class="q-num">Q${item.id}</span> ${item.q}</div>
+        <span class="q-mark">1 Mark</span>
+      </div>
+      ${item.visual || ""}
+      <div class="options-grid">
+        ${item.options.map(opt => `
+          <button type="button" class="opt-btn ${secAAnswers[item.id] === opt ? 'selected' : ''}"
+            onclick="selectOption(${item.id}, '${opt.replace(/'/g, "\'")}')">${opt}</button>
+        `).join("")}
+      </div>
+      <div class="correction-note" id="corr-${item.id}">✅ Correct Answer: ${item.ans}</div>
+    </div>
+  `).join("");
+}
+
+function selectOption(qId, opt) {
+  if (isSubmitted) return;
+  secAAnswers[qId] = opt;
+  renderSectionA();
+  updateProgress();
+}
+
+function renderSectionB() {
+  const container = document.getElementById("sectionBList");
+  container.innerHTML = sectionBData.map(item => {
+    let inputHTML = "";
+    if (item.type === "pair") {
+      inputHTML = `
+        <div style="display:flex; gap:12px;">
+          <input type="text" class="text-answer" id="b-${item.id}-1" placeholder="First number" oninput="updateProgress()">
+          <input type="text" class="text-answer" id="b-${item.id}-2" placeholder="Second number" oninput="updateProgress()">
+        </div>
+      `;
+    } else if (item.type === "clocks") {
+      inputHTML = `
+        <div class="clocks-wrap">
+          <div class="clock-item">
+            ${buildClockSVG(4, 0)}
+            <input type="text" class="text-answer" id="b-${item.id}-1" oninput="updateProgress()">
+          </div>
+          <div class="clock-item">
+            ${buildClockSVG(10, 30)}
+            <input type="text" class="text-answer" id="b-${item.id}-2" oninput="updateProgress()">
+          </div>
+        </div>
+      `;
+    } else {
+      inputHTML = `<input type="text" class="text-answer" id="b-${item.id}" placeholder="Write your answer here..." oninput="updateProgress()">`;
+    }
+    return `
+      <div class="q-card" id="qcard-${item.id}">
+        <div class="q-header">
+          <div class="q-title"><span class="q-num">Q${item.id}</span> ${item.q}</div>
+          <span class="q-mark">3 Marks</span>
+        </div>
+        ${inputHTML}
+        <div class="correction-note" id="corr-${item.id}">✅ Correct Answer: ${item.displayAns}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function updateProgress() {
+  let answered = Object.keys(secAAnswers).length;
+  sectionBData.forEach(item => {
+    if (item.type === "pair" || item.type === "clocks") {
+      const v1 = (document.getElementById(`b-${item.id}-1`)?.value || "").trim();
+      const v2 = (document.getElementById(`b-${item.id}-2`)?.value || "").trim();
+      if (v1 || v2) answered++;
+    } else {
+      const v = (document.getElementById(`b-${item.id}`)?.value || "").trim();
+      if (v) answered++;
+    }
+  });
+  document.getElementById("progressText").textContent = `Answered: ${answered} / 32`;
+}
+
+function normalizeStr(s) {
+  return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function submitExam() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+
+  let totalScore = 0;
+  let mistakes = [];
+
+  // Grade Section A (20 * 1 = 20)
+  sectionAData.forEach(item => {
+    const userAns = secAAnswers[item.id] || "";
+    const card = document.getElementById(`qcard-${item.id}`);
+    const buttons = card.querySelectorAll(".opt-btn");
+    buttons.forEach(btn => {
+      btn.disabled = true;
+      if (btn.textContent === item.ans) btn.classList.add("correct-opt");
+      else if (btn.textContent === userAns && userAns !== item.ans) btn.classList.add("wrong-opt");
+    });
+
+    if (userAns === item.ans) {
+      totalScore += 1;
+      card.classList.add("correct-card");
+    } else {
+      card.classList.add("wrong-card");
+      document.getElementById(`corr-${item.id}`).style.display = "block";
+      mistakes.push({ qNum: item.id, qText: item.q, userAns: userAns || "No answer", correctAns: item.ans });
+    }
+  });
+
+  // Grade Section B (12 * 3 = 36)
+  sectionBData.forEach(item => {
+    const card = document.getElementById(`qcard-${item.id}`);
+    let isCorrect = false;
+    let userDisplay = "";
+
+    if (item.type === "pair") {
+      const in1 = document.getElementById(`b-${item.id}-1`);
+      const in2 = document.getElementById(`b-${item.id}-2`);
+      in1.disabled = true; in2.disabled = true;
+      const v1 = normalizeStr(in1.value);
+      const v2 = normalizeStr(in2.value);
+      userDisplay = `${in1.value || "?"} , ${in2.value || "?"}`;
+      isCorrect = (v1 === item.ans1 && v2 === item.ans2);
+    } else if (item.type === "clocks") {
+      const in1 = document.getElementById(`b-${item.id}-1`);
+      const in2 = document.getElementById(`b-${item.id}-2`);
+      in1.disabled = true; in2.disabled = true;
+      const v1 = normalizeStr(in1.value);
+      const v2 = normalizeStr(in2.value);
+      userDisplay = `Clock 1: ${in1.value || "?"} | Clock 2: ${in2.value || "?"}`;
+      isCorrect = (item.accepted1.includes(v1) && item.accepted2.includes(v2));
+    } else if (item.type === "order") {
+      const inp = document.getElementById(`b-${item.id}`);
+      inp.disabled = true;
+      const cleaned = normalizeStr(inp.value).replace(/\s*,\s*/g, ",");
+      userDisplay = inp.value.trim() || "No answer";
+      isCorrect = item.accepted.includes(cleaned);
+    } else {
+      const inp = document.getElementById(`b-${item.id}`);
+      inp.disabled = true;
+      const val = normalizeStr(inp.value);
+      userDisplay = inp.value.trim() || "No answer";
+      isCorrect = item.accepted.includes(val);
+    }
+
+    if (isCorrect) {
+      totalScore += 3;
+      card.classList.add("correct-card");
+    } else {
+      card.classList.add("wrong-card");
+      document.getElementById(`corr-${item.id}`).style.display = "block";
+      mistakes.push({ qNum: item.id, qText: item.q, userAns: userDisplay, correctAns: item.displayAns });
+    }
+  });
+
+  const percent = Math.round((totalScore / 56) * 100);
+  const sName = document.getElementById("studentName").value.trim();
+  const sClass = document.getElementById("studentClass").value.trim();
+
+  document.getElementById("scoreValue").textContent = `${totalScore} / 56`;
+  document.getElementById("scorePercent").textContent = `${percent}%`;
+  document.getElementById("studentResultInfo").textContent = `Student: ${sName} | Class: ${sClass}`;
+
+  let feedback = "";
+  if (percent >= 90) feedback = "🏆 Outstanding! You are a Math Star!";
+  else if (percent >= 75) feedback = "🌟 Great job! Keep up the wonderful work!";
+  else if (percent >= 50) feedback = "👍 Good effort! Review your mistakes to get even better!";
+  else feedback = "💪 Nice try! Practice the questions below and try again!";
+
+  document.getElementById("feedbackText").textContent = feedback;
+
+  const mistakesBox = document.getElementById("mistakesBox");
+  const mistakesList = document.getElementById("mistakesList");
+  if (mistakes.length > 0) {
+    mistakesBox.style.display = "block";
+    mistakesList.innerHTML = mistakes.map(m => `
+      <div class="mistake-item">
+        <strong>Q${m.qNum}:</strong> ${m.qText}<br>
+        <span style="color:#DC2626;">❌ Your answer: ${m.userAns}</span> |
+        <span style="color:#15803D; font-weight:800;">✅ Correct: ${m.correctAns}</span>
+      </div>
+    `).join("");
+  } else {
+    mistakesBox.style.display = "none";
+  }
+
+  document.getElementById("submitArea").style.display = "none";
+  document.getElementById("resultBanner").style.display = "block";
+  document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth" });
+
+  fetch(WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      name: sName,
+      studentClass: sClass,
+      score: totalScore + " / 56",
+      percent: percent + "%"
+    })
+  });
+}
+
+function scrollToQuestions() {
+  document.getElementById("sectionAContainer").scrollIntoView({ behavior: "smooth" });
+}
+
+function retryExam() {
+  secAAnswers = {};
+  isSubmitted = false;
+  const nameInput = document.getElementById("studentName");
+  const classInput = document.getElementById("studentClass");
+  nameInput.disabled = false;
+  classInput.disabled = false;
+  nameInput.value = "";
+  classInput.value = "";
+
+  document.getElementById("startBtnWrap").style.display = "block";
+  document.getElementById("progressBarWrap").style.display = "none";
+  document.getElementById("examContentWrap").style.display = "none";
+  document.getElementById("resultBanner").style.display = "none";
+  document.getElementById("submitArea").style.display = "block";
+
+  renderSectionA();
+  renderSectionB();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderSectionA();
+renderSectionB();
+updateProgress();
+</script>
+</body>
+</html>
