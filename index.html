@@ -1237,11 +1237,11 @@
 
       // Submit the score and student answers without changing the exam flow.
       sendResultToGoogleSheets({
-        studentName,
+        name: studentName,
         studentClass,
         score: totalScore,
         totalMarks,
-        percentage: percent,
+        percent: percent,
         submittedAt: new Date().toISOString(),
         answers: submittedAnswers
       });
