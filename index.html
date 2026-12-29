@@ -1259,20 +1259,7 @@
       document.getElementById("feedbackText").textContent = feedback;
 
       // Render Mistakes Summary
-      const mistakesBox = document.getElementById("mistakesSummary");
-      const mistakesList = document.getElementById("mistakesList");
-      if (mistakes.length > 0) {
-        mistakesBox.style.display = "block";
-        mistakesList.innerHTML = mistakes.map(m => `
-          <div class="mistake-item">
-            <strong>Q${m.qNum}:</strong> ${m.qText}<br/>
-            <span style="color:#DC2626;">❌ Your answer: ${m.userAns}</span> &nbsp;|&nbsp;
-            <span style="color:#15803D; font-weight:700;">✅ Correct: ${m.correctAns}</span>
-          </div>
-        `).join("");
-      } else {
-        mistakesBox.style.display = "none";
-      }
+      document.getElementById("mistakesSummary").style.display = "none";
 
       document.getElementById("resultBanner").style.display = "block";
       document.getElementById("submitArea").style.display = "none";
